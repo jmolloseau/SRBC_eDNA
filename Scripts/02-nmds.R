@@ -103,3 +103,4 @@ plot_family <- ggplot(scores_family, aes(x=NMDS1, y=NMDS2)) +
   coord_equal() +
   theme_bw()
 plot_family
+
