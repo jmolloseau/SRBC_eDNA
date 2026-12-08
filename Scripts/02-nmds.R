@@ -48,7 +48,6 @@ scores_lowest <- as.data.frame(scores(nmds_lowest, display = "sites")) %>%
   mutate(site = labels$site_ID)
 
 #plotting nmds
-#need to figure out how to best represent sites
 plot_lowest <- ggplot(scores_lowest, aes(x=NMDS1, y=NMDS2)) +
   geom_point(size=3) +
   coord_equal() +
@@ -97,10 +96,13 @@ scores_family <- as.data.frame(scores(nmds_family, display = "sites")) %>%
   mutate(site = labels$site_ID)
 
 #plotting nmds
-#need to figure out how to best represent sites
 plot_family <- ggplot(scores_family, aes(x=NMDS1, y=NMDS2)) +
   geom_point(size=3) +
   coord_equal() +
   theme_bw()
 plot_family
 
+ggsave("output/figures/family_nmds.png",plot_family,
+       width = 6, height = 5, dpi = 300)
+ggsave("output/figures/lowest_nmds.png",plot_lowest,
+       width = 6, height = 5, dpi = 300)

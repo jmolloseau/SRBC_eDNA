@@ -6,7 +6,6 @@ setwd("C:/Users/mollo/OneDrive - The Pennsylvania State University/R_work/SRBC_e
 
 comm_lowest <- readRDS("data/processed/macros_lowest_community.rds")
 labels <- readRDS("data/processed/macros_lowest_labels.rds")
-site_IBIs <- read.csv("data/processed/site_IBIs.csv")
 
 ##Dissimilarity Matrix for Lowest Taxonomy
 #creating dissimilarity matrix
@@ -26,8 +25,19 @@ bc_mat_long <- as.data.frame(macro_bc_mat) %>%
   )
 bc_mat_long
 
+#ordering by dissimilarity with hierarchical clustering
+hc_lowest <- hclust(macro_bray, method = "ward.D")
+
+site_order <- hc_lowest$labels[hc_lowest$order]
+
+bc_long_ordered <- bc_mat_long %>%
+  mutate(
+    Apal = factor(Apal, levels = site_order),
+    BABB_13.4 = factor(BABB_13.4, levels = site_order)
+  )
+
 #creating dissimilarity plot
-ggplot(bc_mat_long, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)) +
+lowest_diss <- ggplot(bc_long_ordered, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)) +
   geom_tile() +
   scale_fill_viridis_c(
     option="mako",
@@ -37,9 +47,13 @@ ggplot(bc_mat_long, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)) +
   theme_bw() +
   theme(
     axis.text.x=element_text(
+      size=7,
       angle=90,
       vjust=1,
       hjust=1
+    ),
+    axis.text.y=element_text(
+      size=7
     )
   ) +
   labs(
@@ -66,8 +80,19 @@ fam_bc_mat_long <- as.data.frame(family_bc_mat) %>%
   )
 fam_bc_mat_long
 
+#ordering by dissimilarity with hierarchical clustering
+hc_fam <- hclust(family_bray, method = "ward.D")
+
+site_order_fam <- hc_fam$labels[hc_fam$order]
+
+bc_long_fam_ordered <- fam_bc_mat_long %>%
+  mutate(
+    Apal = factor(Apal, levels = site_order_fam),
+    BABB_13.4 = factor(BABB_13.4, levels = site_order_fam)
+  )
+
 #creating dissimilarity plot
-ggplot(fam_bc_mat_long, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)) +
+fam_diss <-ggplot(bc_long_fam_ordered, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)) +
   geom_tile() +
   scale_fill_viridis_c(
     option="mako",
@@ -77,9 +102,13 @@ ggplot(fam_bc_mat_long, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)) +
   theme_bw() +
   theme(
     axis.text.x=element_text(
+      size=7,
       angle=90,
       vjust=1,
       hjust=1
+    ),
+    axis.text.y=element_text(
+      size=7
     )
   ) +
   labs(
@@ -87,3 +116,9 @@ ggplot(fam_bc_mat_long, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)) +
     x="Site",
     y="Site"
   )
+
+ggsave("output/figures/family_dissimilarity_matrix.png",fam_diss,
+       width = 6, height = 5, dpi = 300)
+
+ggsave("output/figures/lowest_dissimilarity_matrix.png",lowest_diss,
+       width = 6, height = 5, dpi = 300)
