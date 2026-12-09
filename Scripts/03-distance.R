@@ -47,13 +47,12 @@ lowest_diss <- ggplot(bc_long_ordered, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)
   theme_bw() +
   theme(
     axis.text.x=element_text(
-      size=7,
+      size=6,
       angle=90,
-      vjust=1,
-      hjust=1
+      hjus=1
     ),
     axis.text.y=element_text(
-      size=7
+      size=6
     )
   ) +
   labs(
@@ -61,6 +60,8 @@ lowest_diss <- ggplot(bc_long_ordered, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)
     x="Site",
     y="Site"
   )
+
+lowest_diss
 
 ###Dissimilarity Matrix for Family Level
 comm_family <- readRDS("data/processed/macros_family_community.rds")
@@ -102,13 +103,13 @@ fam_diss <-ggplot(bc_long_fam_ordered, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)
   theme_bw() +
   theme(
     axis.text.x=element_text(
-      size=7,
+      size=6,
       angle=90,
       vjust=1,
       hjust=1
     ),
     axis.text.y=element_text(
-      size=7
+      size=6
     )
   ) +
   labs(
@@ -117,8 +118,20 @@ fam_diss <-ggplot(bc_long_fam_ordered, aes(x=Apal, y=BABB_13.4, fill=BrayCurtis)
     y="Site"
   )
 
+fam_diss
+
 ggsave("output/figures/family_dissimilarity_matrix.png",fam_diss,
        width = 6, height = 5, dpi = 300)
 
 ggsave("output/figures/lowest_dissimilarity_matrix.png",lowest_diss,
        width = 6, height = 5, dpi = 300)
+
+###dissimilarity table
+#using all values above 0.001 so that pairs of the same sites are not included
+lowest_dis_table <- bc_mat_long %>%
+  filter(BrayCurtis>=0.001) %>%
+  summarize(min_dis=min(BrayCurtis), mean_dis=mean(BrayCurtis), max_dis=max(BrayCurtis))
+
+fam_dis_table <- fam_bc_mat_long %>%
+  filter(BrayCurtis>=0.001) %>%
+  summarize(min_dis=min(BrayCurtis), mean_dis=mean(BrayCurtis), max_dis=max(BrayCurtis))
