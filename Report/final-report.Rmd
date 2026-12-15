@@ -1,0 +1,57 @@
+---
+title: "Investigating Beta Diversity Throughout a River Basin"
+author: "Jacquelyn Molloseau"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+library(tidyverse)
+setwd("C:/Users/mollo/OneDrive - The Pennsylvania State University/R_work/SRBC_eDNA_work")
+lowest_nmds <- readRDS("data/processed/macros_lowest_nmds.rds")
+family_nmds <- readRDS("data/processed/macros_family_nmds.rds")
+lowest_distance <- read.csv("data/processed/lowest_dis_table.csv")
+fam_distance <- read.csv("data/processed/fam_dis_table.csv")
+```
+## Question
+
+How does beta diversity vary by IBI score and taxonomic level across the Susquehanna River Basin?
+
+## Methods
+
+I used macroinvertebrate data and Indices of Biotic Integrity (IBI) scores provided by the Susquehanna River Basin Commission for 50 sites throughout the Susquehanna River Basin to assess beta diversity patterns. The macroinvertebrate data included counts and multiple taxonomic levels (Phylum, Class, Order, Family, and Genus).The lowest taxonomic unit varied due to the difficulty of identifying some taxa such as aquatic worms. For the first community matrix, the lowest taxonomic units were counted with each row in the matrix representing a site. To assess how taxonomic level affects beta diversity, an additional community matrix using family-level counts was made. Macroinvertebrates that were not identified down to the family level were excluded. These matrices were ordinated with non-metric multidimensional scaling (NMDS) on Bray-Curtis dissimilarities to observe overall patterns among the sites.
+
+To further investigate beta diversity relationships between sites, a Bray-Curtis dissimilarity matrix was created for each community matrix, which were visualized with heat-maps ordered by dissimilarity.Pairwise dissimilarities were then compared to IBI scores, which were represented by a bar graph ordered from lowest to highest score.
+
+## Results
+
+The ordination at the lowest taxonomic level had a stress of `r round(lowest_nmds$stress, 2)`, and the family-level ordination had a stress of `r round(family_nmds$stress, 2)`.
+
+```{r low-fig, out.width = "80%", fig.cap = "NMDS of macroinvertebrate communities at the lowest taxonomic unit."}
+knitr::include_graphics("../output/lowest_nmds.png")
+```
+
+```{r fam-fig, out.width = "80%", fig.cap = "NMDS of macroinvertebrate communities at the family level."}
+knitr::include_graphics("../output/family_nmds.png")
+```
+
+Distance matrix heatmaps were used to further explore pairwise dissimilarity. Overall, dissimilarity at the family level was less than at the lowest taxonomic level. Certain sites exhibited greater dissimilarity than others, such as Sugar Run and WEST. However, some of these sites did not stand out in either of the NMDS plots.
+
+```{r lowest-dis-fig, out.width = "80%", fig.cap = "Heatmap of site dissimilarities at the lowest taxonomic level."}
+knitr::include_graphics("../output/lowest_dissimilarity_matrix.png")
+```
+
+```{r fam-dis-fig, out.width = "80%", fig.cap = "Heatmap of site dissimilarities at the family level."}
+knitr::include_graphics("../output/family_dissimilarity_matrix.png")
+```
+
+Dissimilarity did not appear to match IBI scores based on the bar graph. Sites with the greatest dissimilarity to others were not on either end of the IBI score range in either of the matrices. However, sites that were more similar tended to have similar IBI scores. 
+
+```{r ibi-fig, out.width = "80%", fig.cap = "Indices of Biotic Integrity (IBI) ordered from lowest to highest."}
+knitr::include_graphics("../output/ibi_scores.png")
+```
+
+## Discussion
+
+Generally, conducting dissimilarity analyses at higher taxonomic levels resulted in higher similarity across sites. Thus, the taxonomic level is an important component to consider when assessing beta diversity throughout a watershed. These results indicate that newer methods of identification, such as metabarcoding, that can more easily identify down to genus or species level may increase beta diversity metrics. Additionally, beta diversity did not appear to explicitly relate to IBI score. LITZ had the lowest IBI score, while BAKR 0.1 had the highest. However, Sugar Run and WEST differed the most from all other sites, and they both had mid-range scores. Both LITZ and BAKR 0.1 did not particularly exhibit prominent dissimilarity from other sites, and even the Bray-Curtis distance between the two was not high in either matrix. At the same time, sites with low dissimilarity tended to have similar IBI scores. Therefore, while IBI scores cannot entirely be used to compare community composition, there is some evidence that sites with similar scores may have similar composition.

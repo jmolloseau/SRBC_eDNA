@@ -1,7 +1,8 @@
 #loading required packages
 library(tidyverse)
 library(vegan)
-
+library(ggrepel)
+setwd("C:/Users/mollo/OneDrive - The Pennsylvania State University/R_work/SRBC_eDNA_work")
 #reading in macroinvertebrate data
 taxa_counts <- read.csv("data/processed/taxa_counts.csv")
 names(taxa_counts)
@@ -51,6 +52,7 @@ scores_lowest <- as.data.frame(scores(nmds_lowest, display = "sites")) %>%
 plot_lowest <- ggplot(scores_lowest, aes(x=NMDS1, y=NMDS2)) +
   geom_point(size=3) +
   coord_equal() +
+  geom_text_repel(aes(label=site)) +
   theme_bw()
 plot_lowest
 
@@ -85,7 +87,7 @@ saveRDS(nmds_family, "data/processed/macros_family_nmds.rds")
 
 comm_family <- readRDS("data/processed/macros_family_community.rds")
 labels <- readRDS("data/processed/macros_family_labels.rds")
-nmds_lowest <- readRDS("data/processed/macros_family_nmds.rds")
+nmds_family <- readRDS("data/processed/macros_family_nmds.rds")
 
 nmds_family$stress
 
@@ -99,10 +101,11 @@ scores_family <- as.data.frame(scores(nmds_family, display = "sites")) %>%
 plot_family <- ggplot(scores_family, aes(x=NMDS1, y=NMDS2)) +
   geom_point(size=3) +
   coord_equal() +
+  geom_text_repel(aes(label=site)) +
   theme_bw()
 plot_family
 
-ggsave("output/figures/family_nmds.png",plot_family,
+ggsave("output/family_nmds.png",plot_family,
        width = 6, height = 5, dpi = 300)
-ggsave("output/figures/lowest_nmds.png",plot_lowest,
+ggsave("output/lowest_nmds.png",plot_lowest,
        width = 6, height = 5, dpi = 300)

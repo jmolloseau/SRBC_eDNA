@@ -16,8 +16,8 @@ ibis<-ggplot(data=site_IBIs, mapping = aes(x=reorder(site_ID, ibi), y=ibi)) +
        x= "Site",
        y= "Score") +
   theme_bw() +
-  theme(axis.text.x = element_text(angle = 60, hjust = 1)) +
+  theme(axis.text.x = element_text(size=7, angle = 60, hjust = 1)) +
   scale_color_viridis_c()
 
-ggsave("output/figures/ibi_scores.png", ibis,
+ggsave("output/ibi_scores.png", ibis,
        width = 6, height = 5, dpi = 300)

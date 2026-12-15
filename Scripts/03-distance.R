@@ -132,6 +132,10 @@ lowest_dis_table <- bc_mat_long %>%
   filter(BrayCurtis>=0.001) %>%
   summarize(min_dis=min(BrayCurtis), mean_dis=mean(BrayCurtis), max_dis=max(BrayCurtis))
 
+write.csv(lowest_dis_table,file="data/processed/lowest_dis_table.csv")
+
 fam_dis_table <- fam_bc_mat_long %>%
   filter(BrayCurtis>=0.001) %>%
   summarize(min_dis=min(BrayCurtis), mean_dis=mean(BrayCurtis), max_dis=max(BrayCurtis))
+
+write.csv(fam_dis_table, file="data/processed/fam_dis_table.csv")
