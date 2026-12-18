@@ -8,10 +8,10 @@ output: html_document
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
 library(tidyverse)
-lowest_nmds <- readRDS("data/processed/macros_lowest_nmds.rds")
-family_nmds <- readRDS("data/processed/macros_family_nmds.rds")
-lowest_distance <- read.csv("data/processed/lowest_dis_table.csv")
-fam_distance <- read.csv("data/processed/fam_dis_table.csv")
+lowest_nmds <- readRDS("Data/Processed/macros_lowest_nmds.rds")
+family_nmds <- readRDS("Data/Processed/macros_family_nmds.rds")
+lowest_distance <- read.csv("Data/Processed/lowest_dis_table.csv")
+fam_distance <- read.csv("Data/Processed/fam_dis_table.csv")
 ```
 ## Question
 
@@ -34,27 +34,27 @@ To further investigate beta diversity relationships between sites, a Bray-Curtis
 The ordination at the lowest taxonomic level had a stress of `r round(lowest_nmds$stress, 2)`, and the family-level ordination had a stress of `r round(family_nmds$stress, 2)`.
 
 ```{r low-fig, out.width = "80%", fig.cap = "NMDS of macroinvertebrate communities at the lowest taxonomic unit."}
-knitr::include_graphics("../output/lowest_nmds.png")
+knitr::include_graphics("../Output/lowest_nmds.png")
 ```
 
 ```{r fam-fig, out.width = "80%", fig.cap = "NMDS of macroinvertebrate communities at the family level."}
-knitr::include_graphics("../output/family_nmds.png")
+knitr::include_graphics("../Output/family_nmds.png")
 ```
 
 Distance matrix heatmaps were used to further explore pairwise dissimilarity. Overall, dissimilarity at the family level was less than at the lowest taxonomic level. Certain sites exhibited greater dissimilarity than others, such as Sugar Run and WEST. However, some of these sites did not stand out in either of the NMDS plots.
 
 ```{r lowest-dis-fig, out.width = "80%", fig.cap = "Heatmap of site dissimilarities at the lowest taxonomic level."}
-knitr::include_graphics("../output/lowest_dissimilarity_matrix.png")
+knitr::include_graphics("../Output/lowest_dissimilarity_matrix.png")
 ```
 
 ```{r fam-dis-fig, out.width = "80%", fig.cap = "Heatmap of site dissimilarities at the family level."}
-knitr::include_graphics("../output/family_dissimilarity_matrix.png")
+knitr::include_graphics("../Output/family_dissimilarity_matrix.png")
 ```
 
 Dissimilarity did not appear to match IBI scores based on the bar graph. Sites with the greatest dissimilarity to others were not on either end of the IBI score range in either of the matrices. However, sites that were more similar tended to have similar IBI scores. 
 
 ```{r ibi-fig, out.width = "80%", fig.cap = "Indices of Biotic Integrity (IBI) ordered from lowest to highest."}
-knitr::include_graphics("../output/ibi_scores.png")
+knitr::include_graphics("../Output/ibi_scores.png")
 ```
 
 ## Discussion
