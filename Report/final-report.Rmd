@@ -8,7 +8,6 @@ output: html_document
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
 library(tidyverse)
-setwd("C:/Users/mollo/OneDrive - The Pennsylvania State University/R_work/SRBC_eDNA_work")
 lowest_nmds <- readRDS("data/processed/macros_lowest_nmds.rds")
 family_nmds <- readRDS("data/processed/macros_family_nmds.rds")
 lowest_distance <- read.csv("data/processed/lowest_dis_table.csv")
