@@ -8,10 +8,10 @@ output: html_document
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
 library(tidyverse)
-lowest_nmds <- readRDS("Data/Processed/macros_lowest_nmds.rds")
-family_nmds <- readRDS("Data/Processed/macros_family_nmds.rds")
-lowest_distance <- read.csv("Data/Processed/lowest_dis_table.csv")
-fam_distance <- read.csv("Data/Processed/fam_dis_table.csv")
+lowest_nmds <- readRDS("../Data/Processed/macros_lowest_nmds.rds")
+family_nmds <- readRDS("../Data/Processed/macros_family_nmds.rds")
+lowest_distance <- read.csv("../Data/Processed/lowest_dis_table.csv")
+fam_distance <- read.csv("../Data/Processed/fam_dis_table.csv")
 ```
 ## Question
 
