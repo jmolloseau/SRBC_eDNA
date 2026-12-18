@@ -11,7 +11,7 @@
 
 <meta name="author" content="Jacquelyn Molloseau" />
 
-<meta name="date" content="2026-12-15" />
+<meta name="date" content="2026-12-18" />
 
 <title>Investigating Beta Diversity Throughout a River Basin</title>
 
@@ -353,7 +353,7 @@ display: none;
 <h1 class="title toc-ignore">Investigating Beta Diversity Throughout a
 River Basin</h1>
 <h4 class="author">Jacquelyn Molloseau</h4>
-<h4 class="date">2026-12-15</h4>
+<h4 class="date">2026-12-18</h4>
 
 </div>
 
@@ -363,25 +363,51 @@ River Basin</h1>
 <p>How does beta diversity vary by IBI score and taxonomic level across
 the Susquehanna River Basin?</p>
 </div>
+<div id="background" class="section level2">
+<h2>Background</h2>
+<p>Beta diversity is an essential metric to understanding similarities
+in community composition between sites. Dissimilarity is measured using
+a community matrix, which ideally would contain species counts. However,
+some systems are not conducive to identifying individuals to the species
+level. Macroinvertebrates are a common community to be sampled in stream
+ecosystems because they directly relate to the quality and health of a
+stream. Generally, they are difficult to identify past the genus level,
+and some are only identified to order or class. Since macroinvertebrate
+taxa range from being sensitive to tolerant of pollution, community
+composition can be used to generate stream health scores, such as
+Pennsylvania’s Indices of Biotic Integrity (IBI), which uses a
+combination of several community metrics. These scores range from 0-100
+with higher scores being associated with better stream health. Because
+IBI scores essentially summarize several components of macroinvertebrate
+communities, they may be able to represent community similarity, as
+well. The purpose of this analysis was to determine if IBI scores can be
+used to compare communities as well as determine if identification level
+impacts beta diversity metrics.</p>
+</div>
 <div id="methods" class="section level2">
 <h2>Methods</h2>
 <p>I used macroinvertebrate data and Indices of Biotic Integrity (IBI)
-scores provided by the Susquehanna River Basin Commission for 50 sites
-throughout the Susquehanna River Basin to assess beta diversity
-patterns. The macroinvertebrate data included counts and multiple
-taxonomic levels (Phylum, Class, Order, Family, and Genus).The lowest
-taxonomic unit varied due to the difficulty of identifying some taxa
-such as aquatic worms. For the first community matrix, the lowest
-taxonomic units were counted with each row in the matrix representing a
-site. To assess how taxonomic level affects beta diversity, an
-additional community matrix using family-level counts was made.
-Macroinvertebrates that were not identified down to the family level
-were excluded. These matrices were ordinated with non-metric
-multidimensional scaling (NMDS) on Bray-Curtis dissimilarities to
-observe overall patterns among the sites.</p>
+scores provided by the Susquehanna River Basin Commission (SRBC) for 50
+sites throughout the Susquehanna River Basin to assess beta diversity
+patterns. Macroinvertebrate data collected over several years by SRBC
+can be found at <a href="https://mdw.srbc.net/waterqualityportal" class="uri">https://mdw.srbc.net/waterqualityportal</a>. However, the
+data specifically used in this analysis, which is from 2026, was
+provided by Luanne Steffy at SRBC. The macroinvertebrate data included
+counts and multiple taxonomic levels (Phylum, Class, Order, Family, and
+Genus).The lowest taxonomic unit varied due to the difficulty of
+identifying some taxa such as aquatic worms. The other dataset contains
+the site names, waterbody, and freestone IBI score calculated with the
+macroinvertebrate data.</p>
+<p>For the first community matrix, the lowest taxonomic units were
+counted with each row in the matrix representing a site. To assess how
+taxonomic level affects beta diversity, an additional community matrix
+using family-level counts was made. Macroinvertebrates that were not
+identified down to the family level were excluded. These matrices were
+ordinated with non-metric multidimensional scaling (NMDS) on Bray-Curtis
+dissimilarities to observe overall patterns among the sites.</p>
 <p>To further investigate beta diversity relationships between sites, a
 Bray-Curtis dissimilarity matrix was created for each community matrix,
-which were visualized with heat-maps ordered by dissimilarity.Pairwise
+which were visualized with heat-maps ordered by dissimilarity. Pairwise
 dissimilarities were then compared to IBI scores, which were represented
 by a bar graph ordered from lowest to highest score.</p>
 </div>
@@ -431,22 +457,31 @@ Indices of Biotic Integrity (IBI) ordered from lowest to highest.
 </div>
 <div id="discussion" class="section level2">
 <h2>Discussion</h2>
-<p>Generally, conducting dissimilarity analyses at higher taxonomic
-levels resulted in higher similarity across sites. Thus, the taxonomic
-level is an important component to consider when assessing beta
-diversity throughout a watershed. These results indicate that newer
-methods of identification, such as metabarcoding, that can more easily
-identify down to genus or species level may increase beta diversity
-metrics. Additionally, beta diversity did not appear to explicitly
-relate to IBI score. LITZ had the lowest IBI score, while BAKR 0.1 had
-the highest. However, Sugar Run and WEST differed the most from all
-other sites, and they both had mid-range scores. Both LITZ and BAKR 0.1
-did not particularly exhibit prominent dissimilarity from other sites,
-and even the Bray-Curtis distance between the two was not high in either
-matrix. At the same time, sites with low dissimilarity tended to have
-similar IBI scores. Therefore, while IBI scores cannot entirely be used
-to compare community composition, there is some evidence that sites with
+<p>Conducting dissimilarity analyses at higher taxonomic levels resulted
+in higher similarity across sites. Thus, the taxonomic level is an
+important component to consider when assessing beta diversity throughout
+a watershed. These results indicate that newer methods of
+identification, such as metabarcoding, that can more easily identify
+down to genus or species level may increase beta diversity metrics.
+Additionally, beta diversity did not appear to explicitly relate to IBI
+score. LITZ had the lowest IBI score, while BAKR 0.1 had the highest.
+However, Sugar Run and WEST differed the most from all other sites, and
+they both had mid-range scores. Both LITZ and BAKR 0.1 did not
+particularly exhibit prominent dissimilarity from other sites, and even
+the Bray-Curtis distance between the two was not high in either matrix.
+At the same time, sites with low dissimilarity tended to have similar
+IBI scores. Therefore, while IBI scores cannot entirely be used to
+compare community composition, there is some evidence that sites with
 similar scores may have similar composition.</p>
+<p>One difficulty with this analysis was that several taxa were not
+identified down to family level and therefore had to be excluded from
+the family-level matrix. Removing these taxa may have been a contributor
+to the decrease in dissimilarity rather than using family instead of
+lowest taxonomic unit. This analysis was also only conducted in one
+watershed and with PA Department of Environmental Protection’s index.
+Each state has there own version of IBI score, so this analysis should
+be conducted with other water basins and indices to establish that these
+results can be applied across the country.</p>
 </div>
 
 
