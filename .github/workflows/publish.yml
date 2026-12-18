@@ -28,7 +28,7 @@ jobs:
 
       - name: Install R package dependencies
         run: |
-          install.packages(c("rmarkdown", "knitr"))
+          install.packages(c("rmarkdown", "knitr", "tidyverse"))
         shell: Rscript {0}
 
       - name: Render report
