@@ -33,7 +33,7 @@ jobs:
 
       - name: Render report
         run: |
-          rmarkdown::render("final-report.Rmd", output_file = "index.html", output_dir = "docs")
+          rmarkdown::render("Report/final-report.Rmd", output_file = "index.html", output_dir = "docs")
         shell: Rscript {0}
 
       - uses: actions/upload-pages-artifact@v3
