@@ -2,7 +2,7 @@
 library(tidyverse)
 library(vegan)
 
-setwd("C:/Users/mollo/OneDrive - The Pennsylvania State University/R_work/SRBC_eDNA_work")
+setwd(".../SRBC_eDNA_work")
 
 comm_lowest <- readRDS("data/processed/macros_lowest_community.rds")
 labels <- readRDS("data/processed/macros_lowest_labels.rds")

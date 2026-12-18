@@ -2,7 +2,7 @@
 library(tidyverse)
 library(vegan)
 library(ggrepel)
-setwd("C:/Users/mollo/OneDrive - The Pennsylvania State University/R_work/SRBC_eDNA_work")
+setwd(".../SRBC_eDNA_work")
 #reading in macroinvertebrate data
 taxa_counts <- read.csv("data/processed/taxa_counts.csv")
 names(taxa_counts)

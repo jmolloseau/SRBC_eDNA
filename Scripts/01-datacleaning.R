@@ -1,4 +1,4 @@
-setwd("C:/Users/mollo/OneDrive - The Pennsylvania State University/R_work/SRBC_eDNA_work")
+setwd(".../SRBC_eDNA_work")
 #loading package
 library(tidyverse)
 
